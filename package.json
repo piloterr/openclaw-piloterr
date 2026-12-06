@@ -1,0 +1,73 @@
+{
+  "name": "@piloterr/openclaw-piloterr",
+  "version": "0.1.0",
+  "description": "OpenClaw plugin for Piloterr: Google web_search provider, web_fetch provider, and piloterr_search / piloterr_scrape tools.",
+  "license": "MIT",
+  "author": "Piloterr (https://www.piloterr.com)",
+  "homepage": "https://github.com/piloterr/openclaw-piloterr#readme",
+  "bugs": {
+    "url": "https://github.com/piloterr/openclaw-piloterr/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piloterr/openclaw-piloterr.git"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "piloterr",
+    "web-search",
+    "web-fetch",
+    "google-search",
+    "web-scraping"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json",
+    "./openclaw.plugin.json": "./openclaw.plugin.json"
+  },
+  "files": [
+    "dist/",
+    "assets/",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm test",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "openclaw": "2026.12.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "install": {
+      "clawhubSpec": "clawhub:@piloterr/openclaw-piloterr",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.3"
+    },
+    "compat": {
+      "pluginApi": ">=2026.12.3"
+    },
+    "build": {
+      "openclawVersion": "2026.12.3"
+    }
+  }
+}

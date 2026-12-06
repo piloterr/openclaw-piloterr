@@ -1,0 +1,124 @@
+{
+  "id": "piloterr",
+  "name": "Piloterr",
+  "description": "Google search and web page fetching through the Piloterr web scraping API.",
+  "categories": ["web"],
+  "activation": {
+    "onStartup": false
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "piloterr",
+        "envVars": ["PILOTERR_API_KEY"]
+      }
+    ]
+  },
+  "uiHints": {
+    "webSearch.apiKey": {
+      "label": "Piloterr API Key (search)",
+      "help": "Piloterr API key for web search (fallbacks: webFetch.apiKey, then the PILOTERR_API_KEY env var).",
+      "sensitive": true,
+      "placeholder": "Piloterr API key"
+    },
+    "webSearch.country": {
+      "label": "Default Country",
+      "help": "Two-letter country code Google searches run from, for example us or fr."
+    },
+    "webSearch.language": {
+      "label": "Default Language",
+      "help": "Language code for results, for example en or fr."
+    },
+    "webSearch.location": {
+      "label": "Default Location",
+      "help": "City or region searches run from, for example Paris, France."
+    },
+    "webFetch.apiKey": {
+      "label": "Piloterr API Key (fetch)",
+      "help": "Piloterr API key for page fetching (fallbacks: webSearch.apiKey, then the PILOTERR_API_KEY env var).",
+      "sensitive": true,
+      "placeholder": "Piloterr API key"
+    },
+    "webFetch.engine": {
+      "label": "Fetch Engine",
+      "help": "crawler (plain HTTP, 1 credit), rendering (headless browser, 2 credits) or webunlocker (protected sites, 3 credits)."
+    },
+    "webFetch.onlyMainContent": {
+      "label": "Main Content Only",
+      "help": "Keep only the main or article element when a page has one."
+    },
+    "webFetch.timeoutSeconds": {
+      "label": "Fetch Timeout (seconds)",
+      "help": "Timeout for one page fetch. Defaults to 60, 90 or 120 seconds depending on the engine."
+    }
+  },
+  "contracts": {
+    "webSearchProviders": ["piloterr"],
+    "webFetchProviders": ["piloterr"],
+    "tools": ["piloterr_search", "piloterr_scrape"]
+  },
+  "configGroups": [
+    {
+      "id": "web-search",
+      "title": "Web search",
+      "order": 10,
+      "properties": ["webSearch"]
+    },
+    {
+      "id": "web-fetch",
+      "title": "Web fetch",
+      "order": 20,
+      "properties": ["webFetch"]
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "type": ["string", "object"]
+          },
+          "country": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      },
+      "webFetch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "type": ["string", "object"]
+          },
+          "engine": {
+            "type": "string",
+            "enum": ["crawler", "rendering", "webunlocker"]
+          },
+          "onlyMainContent": {
+            "type": "boolean"
+          },
+          "timeoutSeconds": {
+            "type": "number",
+            "minimum": 5,
+            "maximum": 300
+          }
+        }
+      }
+    }
+  },
+  "recommendedPrompts": [
+    "Check whether Piloterr search and page fetching are ready.",
+    "Search Google News for this week's top stories on electric cars and summarize them with links.",
+    "Read the page at a URL I give you and summarize it in five bullet points."
+  ]
+}
