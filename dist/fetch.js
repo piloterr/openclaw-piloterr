@@ -154,7 +154,6 @@ export function createPiloterrWebFetchProvider() {
         placeholder: "Piloterr API key",
         signupUrl: SIGNUP_URL,
         docsUrl: DOCS_URL,
-        autoDetectOrder: 80,
         credentialPath: FETCH_CREDENTIAL_PATH,
         inactiveSecretPaths: [FETCH_CREDENTIAL_PATH],
         getCredentialValue: (fetchConfig) => {
